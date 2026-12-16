@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clareia · Assistente de Retificação do CAR em Linguagem Simples</title>
+<meta name="description" content="Protótipo aberto da Labrai para o InovaCAR, Desafio 1: a notificação de retificação do CAR explicada em linguagem simples, com a fonte de cada resposta.">
+<meta name="theme-color" content="#07080a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="aura" aria-hidden="true"></div>
+
+<header class="topo">
+  <a class="marca" href="#inicio" data-go="inicio" aria-label="Clareia, início">
+    <span class="selo" aria-hidden="true">C</span>
+    <span><b>Clareia</b><small>Retificação do CAR em linguagem simples</small></span>
+  </a>
+  <nav aria-label="Seções">
+    <a href="#inicio" data-go="inicio">Início</a>
+    <a href="#notificacao" data-go="notificacao">Notificação</a>
+    <a href="#conversa" data-go="conversa">Conversa</a>
+    <a href="#responder" data-go="responder">Responder</a>
+    <a href="#orgao" data-go="orgao">Órgão</a>
+    <a href="#arquitetura" data-go="arquitetura">Como funciona</a>
+  </nav>
+  <div class="a11y" role="group" aria-label="Acessibilidade">
+    <button id="fonteMenos" aria-label="Diminuir letra">A−</button>
+    <button id="fonteMais" aria-label="Aumentar letra">A+</button>
+    <button id="contraste" aria-pressed="false" aria-label="Alto contraste">◐</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- INÍCIO -->
+<section class="view" id="v-inicio" data-view="inicio">
+  <div class="hero">
+    <p class="sobre">InovaCAR · Desafio 1 · Protótipo aberto</p>
+    <h1>A notificação do CAR,<br><em>finalmente</em> em palavras simples.</h1>
+    <p class="lead">O Clareia lê a notificação de retificação e explica ao pequeno produtor, pelo canal que ele já usa, qual é a pendência, por que ela apareceu, o que fazer, que documento juntar e até quando. Cada resposta mostra o trecho do relatório e o artigo da lei.</p>
+    <div class="cta">
+      <button class="ouro" data-go="notificacao">Ver a notificação explicada</button>
+      <button class="fio" data-go="conversa">Conversar com o assistente</button>
+    </div>
+  </div>
+  <div class="numeros" id="numeros"></div>
+  <p class="fonte-rodape">Números de contexto: <a href="https://repositorio.enap.gov.br/server/api/core/bitstreams/61b61be7-bdfd-4ab6-b982-3c6661319b30/content" target="_blank" rel="noopener">Briefing InovaCAR Ciclo 1 (MGI/Enap)</a>. O caso mostrado neste protótipo é sintético.</p>
+</section>
+
+<!-- NOTIFICAÇÃO -->
+<section class="view" id="v-notificacao" data-view="notificacao" hidden>
+  <div class="cab">
+    <p class="sobre">Notificação de retificação · exemplo sintético</p>
+    <h2>Do relatório técnico <em>ao que importa</em></h2>
+    <div class="ficha" id="ficha"></div>
+  </div>
+  <div class="alternar" role="tablist" aria-label="Modo de leitura">
+    <button role="tab" id="modoSimples" aria-selected="true">Em linguagem simples</button>
+    <button role="tab" id="modoTecnico" aria-selected="false">Texto técnico original</button>
+  </div>
+  <div class="pendencias" id="pendencias"></div>
+</section>
+
+<!-- CONVERSA -->
+<section class="view" id="v-conversa" data-view="conversa" hidden>
+  <div class="cab">
+    <p class="sobre">Atendimento por mensagem · WhatsApp, e-mail ou web</p>
+    <h2>Pergunte do <em>seu jeito</em></h2>
+  </div>
+  <div class="conversa-grid">
+    <div class="celular" aria-label="Conversa simulada no WhatsApp">
+      <div class="cel-topo"><span class="dot"></span><div><b>Clareia · CAR</b><small>canal oficial (simulado)</small></div></div>
+      <div class="chat" id="chat" role="log" aria-live="polite"></div>
+      <form class="enviar" id="formChat">
+        <label class="sr" for="msg">Sua pergunta</label>
+        <input id="msg" autocomplete="off" placeholder="Escreva ou toque no microfone…">
+        <button type="button" class="mic" id="mic" aria-label="Mandar áudio (simulado)">🎙</button>
+        <button type="submit" aria-label="Enviar">➤</button>
+      </form>
+    </div>
+    <aside class="lado">
+      <h3>Perguntas que o Seu Raimundo faria</h3>
+      <div class="chips" id="chips"></div>
+      <div class="momento" id="momento">
+        <p class="sobre">Momento crítico</p>
+        <h4>Ele foi ao banco pedir Pronaf</h4>
+        <p>Quando o produtor busca crédito, seguro ou emite nota, o Clareia avisa da pendência e explica o vínculo com o CAR.</p>
+        <button class="fio" id="dispararMomento">Simular aviso</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- RESPONDER -->
+<section class="view" id="v-responder" data-view="responder" hidden>
+  <div class="cab">
+    <p class="sobre">Concordar ou contestar a retificação automática</p>
+    <h2>Uma decisão <em>de cada vez</em></h2>
+  </div>
+  <div class="passos" id="passos"></div>
+  <div class="resumo" id="resumo" hidden></div>
+</section>
+
+<!-- ÓRGÃO -->
+<section class="view" id="v-orgao" data-view="orgao" hidden>
+  <div class="cab">
+    <p class="sobre">Painel do órgão ambiental</p>
+    <h2>O que o produtor <em>não entendeu</em></h2>
+    <p class="aviso" id="avisoPainel"></p>
+  </div>
+  <div class="orgao-grid">
+    <div class="cartao"><h3>Dúvidas por tipo de pendência</h3><div id="barras"></div></div>
+    <div class="cartao"><h3>Frases que mais aparecem</h3><ul class="frases" id="frases"></ul>
+      <p class="nota">Use essas frases para reescrever as notificações em linguagem simples.</p></div>
+    <div class="cartao largo"><h3>Fila de atendimento humano</h3><div id="fila"><p class="nota">Nenhum caso encaminhado ainda. Na conversa, peça “falar com atendente”.</p></div></div>
+  </div>
+</section>
+
+<!-- ARQUITETURA -->
+<section class="view" id="v-arquitetura" data-view="arquitetura" hidden>
+  <div class="cab">
+    <p class="sobre">Arquitetura aberta</p>
+    <h2>Encaixado no Sicar, <em>não ao lado dele</em></h2>
+  </div>
+  <ol class="fluxo">
+    <li><b>Sicar / MIR</b><span>A notificação sai do sistema oficial (integração por API, simulada neste protótipo).</span></li>
+    <li><b>Leitor de notificação</b><span>Separa cada pendência, a área, o prazo e a base legal.</span></li>
+    <li><b>Regras em linguagem simples</b><span>Um texto revisado por tipo de pendência, sempre ligado ao trecho original.</span></li>
+    <li><b>Modelo de linguagem configurável</b><span>Só para perguntas livres. O órgão escolhe o provedor ou um modelo aberto hospedado no governo.</span></li>
+    <li><b>Canais</b><span>WhatsApp, e-mail, web e áudio. Funciona offline no celular para ler a notificação.</span></li>
+    <li><b>Atendimento humano</b><span>Casos de decisão técnica vão ao analista com o resumo pronto.</span></li>
+  </ol>
+  <div class="garantias">
+    <div><b>A IA não decide.</b> Explica, orienta e encaminha. Quem decide é o produtor e o órgão.</div>
+    <div><b>Sempre com fonte.</b> Toda resposta mostra o trecho do relatório e o artigo da lei.</div>
+    <div><b>Acessível.</b> Letra ajustável, alto contraste, leitura em voz alta, teclado e leitor de tela (meta: eMAG e WCAG 2.2 AA).</div>
+    <div><b>Código aberto.</b> Licença MIT, sem dependências pagas. Bem Público Digital.</div>
+  </div>
+  <details class="json"><summary>Exemplo do contrato de dados da notificação (sintético)</summary><pre id="json"></pre></details>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <span>Labrai, Laboratório Brasileiro de IA · protótipo para o InovaCAR (MGI + Enap) · código aberto (MIT)</span>
+  <span>Dados do caso: sintéticos. Normas: <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm" target="_blank" rel="noopener">Lei 12.651/2012</a></span>
+</footer>
+<div class="legenda" id="legenda" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
