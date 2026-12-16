@@ -2,6 +2,7 @@
 
 Protótipo funcional e aberto da **Labrai, Laboratório Brasileiro de IA** (LABRAI DESENVOLVIMENTO E TECNOLOGIA LTDA, CNPJ 69.252.089/0001-80) para o **InovaCAR, Ciclo 1, Desafio 1** (MGI + Enap): *apoiar produtores rurais na retificação do CAR*.
 
+- **Demo ao vivo:** https://omatheuslop.github.io/labrai-inovacar/
 - Desafio: https://desafios.enap.gov.br/desafios/inova-car/
 - Briefing dos desafios: https://repositorio.enap.gov.br/server/api/core/bitstreams/61b61be7-bdfd-4ab6-b982-3c6661319b30/content
 - Edital nº 299/2026: https://repositorio.enap.gov.br/server/api/core/bitstreams/4ff759b6-0cfb-42b5-8d6e-caca04c64ff5/content
